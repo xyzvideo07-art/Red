@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Location Selector</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+            background: #f4f4f4;
+        }
+        select, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Select Your Location</h1>
+
+    <!-- Location Dropdown -->
+    <select id="location" onchange="updateAreas()">
+        <option value="">-- Select City --</option>
+        <option value="delhi">Delhi</option>
+        <option value="mumbai">Mumbai</option>
+    </select>
+
+    <!-- Area Dropdown -->
+    <select id="area">
+        <option value="">-- Select Area --</option>
+    </select>
+
+    <br>
+
+    <button onclick="goNext()">Next</button>
+
+    <script>
+        const areaData = {
+            delhi: ["Area 1", "Area 2"],
+            mumbai: ["Area A", "Area B"]
+        };
+
+        function updateAreas() {
+            let location = document.getElementById("location").value;
+            let areaSelect = document.getElementById("area");
+
+            areaSelect.innerHTML = '<option value="">-- Select Area --</option>';
+
+            if (location && areaData[location]) {
+                areaData[location].forEach(area => {
+                    let option = document.createElement("option");
+                    option.value = area;
+                    option.text = area;
+                    areaSelect.appendChild(option);
+                });
+            }
+        }
+
+        function goNext() {
+            let location = document.getElementById("location").value;
+            let area = document.getElementById("area").value;
+
+            if (!location || !area) {
+                alert("Please select both location and area");
+                return;
+            }
+
+            // Redirect to next page with data
+            window.location.href = `next.html?city=${location}&area=${area}`;
+        }
+    </script>
+
+</body>
+</html>
